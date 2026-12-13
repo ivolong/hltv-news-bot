@@ -9,8 +9,8 @@ import { logger } from "./logging";
 export type HltvArticle = Omit<Item, "pubDate"> & {
   pubDate: Date;
   media?: {
-    $: {
-      url: string;
+    $?: {
+      url?: string;
     };
   };
 };
