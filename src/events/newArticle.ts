@@ -22,9 +22,9 @@ export default function newArticle(client: Client, article: HltvArticle) {
             "https://www.hltv.org/img/static/favicon/apple-touch-icon.png",
           url: "https://www.hltv.org",
         },
-        image: {
-          url: `${article.media?.$.url}`,
-        },
+        ...(article.media?.$?.url
+          ? { image: { url: article.media.$.url } }
+          : undefined),
         footer: {
           text: "HLTV.org",
           icon_url:
